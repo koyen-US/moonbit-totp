@@ -1,5 +1,6 @@
-// import {
-//   "koyen-US/moonbit-totp" @lib,
-// }
+import {
+  "koyen-US/moonbit-totp" @lib,
+  "moonbitlang/core/env",
+}
 
 pkgtype(kind: "executable")

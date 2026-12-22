@@ -1,3 +1,5 @@
+8a8cbce docs: add acceptance self-audit checklist
+7d4e298 feat(cmd): runnable CLI generating HOTP/TOTP code from otpauth URI and optional timestamp
 e54e667 chore: align LICENSE file with MIT license declared in moon.mod
 2c5ccb8 chore: regenerate interface for otpauth module
 ffdcb80 feat(otpauth): parse otpauth:// URIs, reject SHA256/SHA512 explicitly

@@ -1,0 +1,38 @@
+# Acceptance self-audit — moonbit-totp
+
+Generated before packaging. Build and test results were rerun locally; see
+`moon test` output below.
+
+## Checklist
+
+| # | Item | Status | Evidence |
+| --- | --- | --- | --- |
+| 1 | MoonBit is the main implementation language | Done | All logic lives in `.mbt` files; package metadata in `moon.mod` / `moon.pkg`. |
+| 2 | Public GitHub repository preserves commit history | Local history ready; push handled outside this machine | 11 local commits in `git log --oneline`; this zip includes `GIT_LOG.txt`. Issues/PRs are created on the hosted repository after push. |
+| 3 | README: project introduction | Done | `README.mbt.md` top section lists HOTP/TOTP/Base32/otpauth scope. |
+| 4 | README: installation instructions | Done | Toolchain install, clone, `moon build`, `moon test` steps. |
+| 5 | Runnable example / command-line program | Done | `cmd/main`: `moon run cmd/main -- <otpauth URI> [timestamp]`; TOTP RFC vector prints `081804`. |
+| 6 | README: API reference | Done | Function signatures, `OtpAuthConfig` fields, and `OtpAuthError` variants documented. |
+| 7 | README: AI-assisted development note and design rationale | Done | “Design notes” and “AI-assisted development” sections. |
+| 8 | RFC 4226 Appendix D HOTP vectors covered | Done | `hotp_test.mbt`: counters 0–9, 6 digits; 8-digit pair. |
+| 9 | RFC 6238 Appendix B TOTP vectors covered | Done | `totp_test.mbt`: 8-digit and 6-digit SHA-1 vectors, period boundary, custom period. |
+| 10 | Base32 boundary tests | Done | Standard vectors, lowercase, whitespace, invalid characters, malformed padding/trailing bits. |
+| 11 | otpauth boundary tests | Done | Label/issuer, SHA-256/SHA-512 rejection, invalid digits/period/counter, wrong scheme/type, missing secret, parse-to-generate round trip. |
+| 12 | MIT license | Done | `LICENSE` is MIT; matches `license = "MIT"` in `moon.mod`. |
+| 13 | Third-party source and license attribution | Done | `README.mbt.md` Attribution section: core HMAC/SHA-1, Base32, percent-decoding; core is Apache-2.0. Hash primitives are reused, not re-implemented. |
+| 14 | No real secrets or account URIs in tests | Done | Tests use published RFC vectors and dummy Base32 strings; secret scan found no token, password, API key, or private key. |
+| 15 | Library stays deterministic | Done | Timestamp is a caller argument; the library does not read the system clock. |
+
+## Local verification
+
+- `moon build`: success.
+- `moon test`: 26/26 passed, 0 failed (wasm, wasm-gc, js, native targets).
+- Test qualifier warnings (`test_unqualified_package`) are style-only warnings
+  on same-package calls in test files; they do not affect test execution or
+  the passing results above.
+
+## Packaging exclusions
+
+The distributed zip excludes `.git/`, `_build/`, `target/`, local secrets, and
+local configuration files. Included: source, tests, README, LICENSE,
+`moon.mod`, `moon.pkg`, CLI entry point, CI workflow, and `GIT_LOG.txt`.
