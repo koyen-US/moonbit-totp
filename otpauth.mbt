@@ -208,3 +208,42 @@ pub fn parse_otpauth(uri : StringView) -> OtpAuthConfig raise OtpAuthError {
     counter,
   }
 }
+
+///|
+/// Build an `otpauth://` URI from a parsed `OtpAuthConfig`.
+///
+/// The generated URI uses the standard key-URI layout:
+/// `otpauth://<totp|hotp>/<issuer>:<account>?secret=...&issuer=...&algorithm=SHA1&digits=...`
+/// TOTP appends `period`; HOTP appends `counter`. Issuer and account are
+/// percent-encoded so the URI parses back to the same configuration.
+pub fn build_otpauth_uri(config : OtpAuthConfig) -> String {
+  let kind = match config.kind {
+    Totp => "totp"
+    Hotp => "hotp"
+  }
+  let account = match config.issuer {
+    Some(issuer) =>
+      "\{@percent.encode(issuer)}:\{@percent.encode(config.label)}"
+    None => @percent.encode(config.label)
+  }
+  let secret = encode_base32_secret(config.secret)
+  let mut query = "secret=\{@percent.encode(secret)}"
+  match config.issuer {
+    Some(issuer) => query = query + "&issuer=\{@percent.encode(issuer)}"
+    None => ()
+  }
+  query = query + "&algorithm=SHA1"
+  let digits = config.digits.to_string()
+  query = query + "&digits=\{digits}"
+  match config.kind {
+    Totp => {
+      let period = config.period.to_string()
+      query = query + "&period=\{period}"
+    }
+    Hotp => {
+      let counter = config.counter.to_string()
+      query = query + "&counter=\{counter}"
+    }
+  }
+  "otpauth://\{kind}/\{account}?\{query}"
+}

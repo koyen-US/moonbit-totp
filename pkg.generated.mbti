@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn build_otpauth_uri(OtpAuthConfig) -> String
+
 pub fn decode_base32_secret(StringView) -> Bytes raise @base32.Malformed
 
 pub fn encode_base32_secret(BytesView) -> String

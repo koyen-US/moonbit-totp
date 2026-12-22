@@ -1,3 +1,4 @@
+f6137b6 feat(otpauth): add URI builder with parse-generate-parse round-trip tests
 5e21ee0 feat(base32): add RFC 4648 encoder with encode/decode round-trip and vector tests
 008bfa8 feat(verify): add HOTP/TOTP code verification with step/counter tolerance window and boundary tests
 86ea4c4 docs(audit): align repository-status description with hosted squash-commit reality, recheck checklist

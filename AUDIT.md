@@ -17,7 +17,7 @@ Generated before packaging. Build and test results were rerun locally; see
 | 8 | RFC 4226 Appendix D HOTP vectors covered | Done | `hotp_test.mbt`: counters 0–9, 6 digits; 8-digit pair. |
 | 9 | RFC 6238 Appendix B TOTP vectors covered | Done | `totp_test.mbt`: 8-digit and 6-digit SHA-1 vectors, period boundary, custom period. |
 | 10 | Base32 encode/decode tests | Done | Decode: standard vectors, lowercase, whitespace, invalid characters, malformed padding/trailing bits. Encode: RFC 4648 §10 vectors and decode→encode / encode→decode round trips. |
-| 11 | otpauth boundary tests | Done | Label/issuer, SHA-256/SHA-512 rejection, invalid digits/period/counter, wrong scheme/type, missing secret, parse-to-generate round trip. |
+| 11 | otpauth parse/generate tests | Done | Label/issuer, SHA-256/SHA-512 rejection, invalid digits/period/counter, wrong scheme/type, missing secret, and parse → `build_otpauth_uri` → parse round trip. |
 | 12 | MIT license | Done | `LICENSE` is MIT; matches `license = "MIT"` in `moon.mod`. |
 | 13 | Third-party source and license attribution | Done | `README.mbt.md` Attribution section: core HMAC/SHA-1, Base32, percent-decoding; core is Apache-2.0. Hash primitives are reused, not re-implemented. |
 | 14 | No real secrets or account URIs in tests | Done | Tests use published RFC vectors and dummy Base32 strings; secret scan found no token, password, API key, or private key. |
@@ -26,11 +26,13 @@ Generated before packaging. Build and test results were rerun locally; see
 ## Local verification
 
 - `moon build`: success.
-- `moon test`: 33/33 passed, 0 failed (wasm, wasm-gc, js, native targets).
+- `moon test`: 34/34 passed, 0 failed (wasm, wasm-gc, js, native targets).
 - `verify_hotp` / `verify_totp` cover in-window match, out-of-window
   rejection, and wrong-digit-count rejection.
 - `encode_base32_secret` round-trips with `decode_base32_secret` against
   RFC 4648 §10 vectors.
+- `build_otpauth_uri` generates a URI that parses back to an equivalent
+  TOTP/HOTP configuration.
 - `test_unqualified_package` is suppressed in `moon.pkg` following the
   standard-library convention; `moon check --deny-warn` and `moon test` run
   without warnings.

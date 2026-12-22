@@ -133,3 +133,24 @@ test "otpauth round-trip: parsed config generates RFC vector code" {
   let cfg = parse_otpauth(uri)
   @test.assert_eq(totp_string(cfg.secret, 1111111109UL), "081804")
 }
+
+///|
+test "otpauth generated URI parses back to an equivalent config" {
+  let uris = [
+    "otpauth://totp/Example:alice@google.com?secret=JBSWY3DPEHPK3PXP&issuer=Example&algorithm=SHA1&digits=6&period=30",
+    "otpauth://hotp/MyApp:bob?secret=JBSWY3DPEHPK3PXP&counter=0", "otpauth://totp/My%20App:alice%40example.com?secret=JBSWY3DPEHPK3PXP",
+  ]
+  for i = 0; i < uris.length(); i = i + 1 {
+    let cfg = parse_otpauth(uris[i])
+    let rebuilt = build_otpauth_uri(cfg)
+    let cfg2 = parse_otpauth(rebuilt)
+    @test.assert_eq(cfg2.kind, cfg.kind)
+    @test.assert_eq(cfg2.label, cfg.label)
+    @test.assert_eq(cfg2.issuer, cfg.issuer)
+    @test.assert_eq(cfg2.secret, cfg.secret)
+    @test.assert_eq(cfg2.algorithm, cfg.algorithm)
+    @test.assert_eq(cfg2.digits, cfg.digits)
+    @test.assert_eq(cfg2.period, cfg.period)
+    @test.assert_eq(cfg2.counter, cfg.counter)
+  }
+}
