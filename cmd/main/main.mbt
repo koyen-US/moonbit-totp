@@ -2,6 +2,7 @@
 //
 // Usage:
 //   moon run cmd/main -- <otpauth:// URI> [unix_timestamp_seconds]
+//   moon run cmd/main -- --help
 //
 // If the timestamp is omitted, the current system time (seconds) is used.
 // The library itself never reads the clock; this CLI passes a timestamp in,
@@ -28,14 +29,30 @@ fn parse_u64(s : StringView) -> UInt64? {
 
 ///|
 fn print_usage() -> Unit {
-  println(
-    "usage: moon run cmd/main -- <otpauth:// URI> [unix_timestamp_seconds]",
-  )
+  println("moonbit-totp: generate a TOTP/HOTP code from an otpauth:// URI.")
+  println("")
+  println("Usage:")
+  println("  moon run cmd/main -- <otpauth:// URI> [unix_timestamp_seconds]")
+  println("")
+  println("Options:")
+  println("  -h, --help   Show this help message and exit.")
+  println("")
+  println("The optional timestamp is Unix time in seconds. Without it, the CLI")
+  println("uses the current system time; the library itself does not read it.")
 }
 
 ///|
 fn main {
   let args = @env.args()
+  match args.get(1) {
+    Some(flag) =>
+      if flag == "--help" || flag == "-h" {
+        print_usage()
+        @env.exit(0)
+      }
+    None => ()
+  }
+
   let uri = match args.get(1) {
     Some(u) => u
     None => {
@@ -49,7 +66,9 @@ fn main {
       match parse_u64(raw) {
         Some(t) => t
         None => {
-          println("error: timestamp must be a non-negative integer (seconds)")
+          println(
+            "error: invalid timestamp '\{raw}': expected a non-negative integer in seconds",
+          )
           @env.exit(1)
         }
       }
@@ -58,7 +77,9 @@ fn main {
 
   let config = @lib.parse_otpauth(uri) catch {
     _ => {
-      println("error: failed to parse otpauth URI")
+      println(
+        "error: invalid otpauth URI: check scheme, secret, digits, period, counter, and algorithm (SHA-1 only)",
+      )
       @env.exit(1)
     }
   }

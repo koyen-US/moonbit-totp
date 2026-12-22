@@ -11,7 +11,7 @@ Generated before packaging. Build and test results were rerun locally; see
 | 2 | Public GitHub repository preserves commit history | Partial: local history preserved; hosted repo currently holds squash-upload commits | The full local commit series is listed in `GIT_LOG.txt`. The hosted repository currently shows squash-merged commits produced by the earlier zip upload, so the linear history still needs to be restored through a git push. Issues/PRs are created on the hosted repository after push. |
 | 3 | README: project introduction | Done | `README.mbt.md` top section lists HOTP/TOTP/Base32/otpauth scope. |
 | 4 | README: installation instructions | Done | Toolchain install, clone, `moon build`, `moon test` steps. |
-| 5 | Runnable example / command-line program | Done | `cmd/main`: `moon run cmd/main -- <otpauth URI> [timestamp]`; TOTP RFC vector prints `081804`. |
+| 5 | Runnable example / command-line program | Done | `cmd/main`: `moon run cmd/main -- <otpauth URI> [timestamp]`, with `--help` usage and friendly error messages; TOTP RFC vector prints `081804`. |
 | 6 | README: API reference | Done | Function signatures, `OtpAuthConfig` fields, and `OtpAuthError` variants documented. |
 | 7 | README: AI-assisted development note and design rationale | Done | “Design notes” and “AI-assisted development” sections. |
 | 8 | RFC 4226 Appendix D HOTP vectors covered | Done | `hotp_test.mbt`: counters 0–9, 6 digits; 8-digit pair. |
@@ -33,6 +33,8 @@ Generated before packaging. Build and test results were rerun locally; see
   RFC 4648 §10 vectors.
 - `build_otpauth_uri` generates a URI that parses back to an equivalent
   TOTP/HOTP configuration.
+- CLI paths exercised locally: `--help` exits 0; TOTP and HOTP generate codes;
+  an invalid URI and a malformed timestamp print friendly errors and exit 1.
 - `test_unqualified_package` is suppressed in `moon.pkg` following the
   standard-library convention; `moon check --deny-warn` and `moon test` run
   without warnings.
