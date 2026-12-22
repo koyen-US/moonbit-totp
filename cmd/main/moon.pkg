@@ -1,0 +1,5 @@
+// import {
+//   "koyen-US/moonbit-totp" @lib,
+// }
+
+pkgtype(kind: "executable")

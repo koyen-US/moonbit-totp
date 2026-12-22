@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "koyen-US/moonbit-totp"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/base32",
+}
+
+// Values
+pub fn decode_base32_secret(StringView) -> Bytes raise @base32.Malformed
+
+pub fn hotp(BytesView, UInt64, digits? : Int32) -> Int32
+
+pub fn hotp_string(BytesView, UInt64, digits? : Int32) -> String
+
+pub fn parse_otpauth(StringView) -> OtpAuthConfig raise OtpAuthError
+
+pub fn totp(BytesView, UInt64, digits? : Int32, period? : UInt64) -> Int32
+
+pub fn totp_string(BytesView, UInt64, digits? : Int32, period? : UInt64) -> String
+
+// Errors
+pub suberror OtpAuthError {
+  InvalidScheme(StringView)
+  InvalidType(StringView)
+  MissingSecret
+  InvalidAlgorithm(StringView)
+  InvalidDigits(StringView)
+  InvalidPeriod(StringView)
+  InvalidCounter(StringView)
+  MalformedQuery(StringView)
+  InvalidSecret(StringView)
+}
+pub impl Show for OtpAuthError
+
+// Types and methods
+pub struct OtpAuthConfig {
+  kind : OtpAuthKind
+  label : String
+  issuer : String?
+  secret : Bytes
+  algorithm : String
+  digits : Int32
+  period : UInt64
+  counter : UInt64
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OtpAuthKind {
+  Totp
+  Hotp
+}
+
+// Type aliases
+
+// Traits

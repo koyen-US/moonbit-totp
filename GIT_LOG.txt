@@ -1,0 +1,10 @@
+e54e667 chore: align LICENSE file with MIT license declared in moon.mod
+2c5ccb8 chore: regenerate interface for otpauth module
+ffdcb80 feat(otpauth): parse otpauth:// URIs, reject SHA256/SHA512 explicitly
+1116049 docs: README with usage, RFC vectors, core attribution and MIT
+a49805a feat(totp): RFC 6238 TOTP with timestamp parameter, 6/7/8 digits, 30s period
+ac3e59f feat(hotp): RFC 4226 HOTP with HMAC-SHA1, dynamic truncation, 6/8-digit support
+456a016 chore: rename module to koyen-US/moonbit-totp and update CLI import reference
+4c4c8a6 chore: set repository URL and MIT license in moon.mod
+4155a9e feat(base32): RFC 4648 Base32 secret decode with lowercase/whitespace tolerance and rejection tests
+54ec506 chore: initialize moonbit-totp module skeleton (toolchain, lib/test/main scaffold)

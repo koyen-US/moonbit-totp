@@ -1,0 +1,14 @@
+import {
+  "moonbitlang/core/builtin",
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/crypto",
+  "moonbitlang/core/crypto/hmac",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/base32",
+  "moonbitlang/core/encoding/percent",
+}
+
+import {
+  "moonbitlang/core/encoding/hex",
+  "moonbitlang/core/test",
+} for "test"
