@@ -1,3 +1,4 @@
+0b16c67 docs(readme): add verify/codec/URI-builder usage examples and CHANGELOG; final 34/34 test run
 47d67ae feat(cli): add --help usage and friendly URI/timestamp error messages, verify success and error paths
 f6137b6 feat(otpauth): add URI builder with parse-generate-parse round-trip tests
 5e21ee0 feat(base32): add RFC 4648 encoder with encode/decode round-trip and vector tests

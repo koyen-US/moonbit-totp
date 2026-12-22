@@ -12,7 +12,7 @@ Generated before packaging. Build and test results were rerun locally; see
 | 3 | README: project introduction | Done | `README.mbt.md` top section lists HOTP/TOTP/Base32/otpauth scope. |
 | 4 | README: installation instructions | Done | Toolchain install, clone, `moon build`, `moon test` steps. |
 | 5 | Runnable example / command-line program | Done | `cmd/main`: `moon run cmd/main -- <otpauth URI> [timestamp]`, with `--help` usage and friendly error messages; TOTP RFC vector prints `081804`. |
-| 6 | README: API reference | Done | Function signatures, `OtpAuthConfig` fields, and `OtpAuthError` variants documented. |
+| 6 | README: API reference and verify usage | Done | Codec, HOTP/TOTP, verification, and URI builder signatures; `OtpAuthConfig` fields, `OtpAuthError` variants, and a verify example documented. |
 | 7 | README: AI-assisted development note and design rationale | Done | “Design notes” and “AI-assisted development” sections. |
 | 8 | RFC 4226 Appendix D HOTP vectors covered | Done | `hotp_test.mbt`: counters 0–9, 6 digits; 8-digit pair. |
 | 9 | RFC 6238 Appendix B TOTP vectors covered | Done | `totp_test.mbt`: 8-digit and 6-digit SHA-1 vectors, period boundary, custom period. |

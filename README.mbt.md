@@ -10,13 +10,15 @@ dummy data, never real secrets or real account URIs.
 - **TOTP** — RFC 6238, `counter = floor(timestamp / period)`. The timestamp is
   passed in by the caller; the library never reads the system clock, so every
   result is deterministic and testable.
-- **Base32 secret decoding** — RFC 4648, tolerant of lowercase letters and
-  embedded whitespace; malformed input raises an error instead of being
-  silently ignored.
-- **otpauth:// URI parsing** — parses TOTP/HOTP key URIs into a structured
-  config. SHA-256/SHA-512 are rejected explicitly rather than silently
-  ignored; invalid digits, period, counter, scheme or type raise
-  `OtpAuthError`.
+- **Base32 secret codec** — RFC 4648 decoding (lowercase/whitespace tolerant)
+  and encoding; malformed input raises an error instead of being silently
+  ignored.
+- **Code verification** — `verify_hotp` / `verify_totp` check a code with a
+  counter- or step-level tolerance window; wrong-length codes are rejected.
+- **otpauth:// URI parsing and generation** — parses TOTP/HOTP key URIs into a
+  structured config and builds a URI back from it. SHA-256/SHA-512 are
+  rejected explicitly rather than silently ignored; invalid digits, period,
+  counter, scheme or type raise `OtpAuthError`.
 
 ## Requirements
 
@@ -55,6 +57,11 @@ let secret = decode_base32_secret("JBSWY3DPEHPK3PXP")
 
 ///|
 let code = totp_string(secret, 1111111109UL)
+
+///|
+// Verify the code within a one-step tolerance window. A code with the wrong
+// number of digits is rejected without checking any generated value.
+let valid = verify_totp(secret, code, 1111111109UL, window=1UL)
 ```
 
 ## CLI example
@@ -83,13 +90,17 @@ moon run cmd/main -- "otpauth://hotp/MyApp:bob?secret=JBSWY3DPEHPK3PXP&counter=0
 
 ## API reference
 
-### Secret decoding
+### Base32 codec
 
 - `decode_base32_secret(text : StringView) -> Bytes raise base32.Malformed`
 
   Decode a Base32 secret string into raw key bytes. ASCII lowercase letters
   are uppercased before decoding; ASCII whitespace is skipped. Invalid
   characters, malformed padding, or non-zero trailing bits raise `Malformed`.
+- `encode_base32_secret(bytes : BytesView) -> String`
+
+  Encode raw key bytes into a padded, uppercase RFC 4648 Base32 string that
+  `decode_base32_secret` can decode back.
 
 ### HOTP (RFC 4226)
 
@@ -110,11 +121,27 @@ moon run cmd/main -- "otpauth://hotp/MyApp:bob?secret=JBSWY3DPEHPK3PXP&counter=0
 
   Same code, formatted as a zero-padded string of `digits` characters.
 
-### otpauth:// parsing
+### Code verification
+
+- `verify_hotp(secret : BytesView, code : String, counter : UInt64, digits~ : Int32 = 6, window~ : UInt64 = 0) -> Bool`
+
+  Check `code` against counters in `[counter - window, counter + window]`.
+  A code whose length differs from `digits` is rejected immediately.
+- `verify_totp(secret : BytesView, code : String, timestamp : UInt64, digits~ : Int32 = 6, period~ : UInt64 = 30, window~ : UInt64 = 0) -> Bool`
+
+  Check `code` against time steps in `[step - window, step + window]`, where
+  `step = floor(timestamp / period)`. Wrong-length codes are rejected
+  immediately.
+
+### otpauth:// parsing and generation
 
 - `parse_otpauth(uri : StringView) -> OtpAuthConfig raise OtpAuthError`
 
   Parse a key URI such as:
+- `build_otpauth_uri(config : OtpAuthConfig) -> String`
+
+  Build a standard `otpauth://` URI from a parsed configuration; the result
+  parses back to an equivalent TOTP/HOTP config.
 
   ```text
   otpauth://totp/Issuer:account?secret=BASE32&issuer=Issuer&algorithm=SHA1&digits=6&period=30
@@ -149,9 +176,16 @@ moon test
 - **HOTP**: RFC 4226 Appendix D vectors (counter 0–9, 6 digits; 8-digit pair).
 - **TOTP**: RFC 6238 Appendix B SHA-1 vectors (8-digit and 6-digit), period
   boundary, and custom period.
+- **Base32**: RFC 4648 §10 encode vectors and decode→encode / encode→decode
+  round trips, plus decode boundary cases.
+- **Verification**: in-window match, out-of-window rejection, and wrong-digit
+  rejection for both HOTP and TOTP.
 - **otpauth**: field parsing, label/issuer handling, SHA-256/SHA-512
   rejection, invalid digits/period/counter, wrong scheme/type, and a
-  parse-to-generate round trip against the RFC 6238 secret.
+  parse → `build_otpauth_uri` → parse round trip.
+
+The suite contains 34 tests and passes on wasm, wasm-gc, js, and native
+targets.
 
 ## Design notes
 
