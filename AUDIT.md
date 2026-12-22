@@ -8,7 +8,7 @@ Generated before packaging. Build and test results were rerun locally; see
 | # | Item | Status | Evidence |
 | --- | --- | --- | --- |
 | 1 | MoonBit is the main implementation language | Done | All logic lives in `.mbt` files; package metadata in `moon.mod` / `moon.pkg`. |
-| 2 | Public GitHub repository preserves commit history | Local history ready; push handled outside this machine | 11 local commits in `git log --oneline`; this zip includes `GIT_LOG.txt`. Issues/PRs are created on the hosted repository after push. |
+| 2 | Public GitHub repository preserves commit history | Partial: local history preserved; hosted repo currently holds squash-upload commits | The full local commit series is listed in `GIT_LOG.txt`. The hosted repository currently shows squash-merged commits produced by the earlier zip upload, so the linear history still needs to be restored through a git push. Issues/PRs are created on the hosted repository after push. |
 | 3 | README: project introduction | Done | `README.mbt.md` top section lists HOTP/TOTP/Base32/otpauth scope. |
 | 4 | README: installation instructions | Done | Toolchain install, clone, `moon build`, `moon test` steps. |
 | 5 | Runnable example / command-line program | Done | `cmd/main`: `moon run cmd/main -- <otpauth URI> [timestamp]`; TOTP RFC vector prints `081804`. |
@@ -27,9 +27,9 @@ Generated before packaging. Build and test results were rerun locally; see
 
 - `moon build`: success.
 - `moon test`: 26/26 passed, 0 failed (wasm, wasm-gc, js, native targets).
-- Test qualifier warnings (`test_unqualified_package`) are style-only warnings
-  on same-package calls in test files; they do not affect test execution or
-  the passing results above.
+- `test_unqualified_package` is suppressed in `moon.pkg` following the
+  standard-library convention; `moon check --deny-warn` and `moon test` run
+  without warnings.
 
 ## Packaging exclusions
 
