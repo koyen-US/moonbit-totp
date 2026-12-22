@@ -26,7 +26,9 @@ Generated before packaging. Build and test results were rerun locally; see
 ## Local verification
 
 - `moon build`: success.
-- `moon test`: 26/26 passed, 0 failed (wasm, wasm-gc, js, native targets).
+- `moon test`: 30/30 passed, 0 failed (wasm, wasm-gc, js, native targets).
+- `verify_hotp` / `verify_totp` cover in-window match, out-of-window
+  rejection, and wrong-digit-count rejection.
 - `test_unqualified_package` is suppressed in `moon.pkg` following the
   standard-library convention; `moon check --deny-warn` and `moon test` run
   without warnings.

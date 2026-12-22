@@ -40,3 +40,42 @@ pub fn totp_string(
   }
   s
 }
+
+///|
+/// Verify a TOTP code against `timestamp`, with a period-step tolerance window.
+///
+/// `code` must be the zero-padded `digits`-character code. A code with the
+/// wrong length is rejected immediately. The time step is
+/// `floor(timestamp / period)`; accepted steps are `[step - window,
+/// step + window]`. `window` defaults to 0 (exact step match).
+pub fn verify_totp(
+  secret : BytesView,
+  code : String,
+  timestamp : UInt64,
+  digits~ : Int32 = 6,
+  period~ : UInt64 = 30,
+  window~ : UInt64 = 0,
+) -> Bool {
+  if code.code_units().length() != digits {
+    return false
+  }
+  let step = timestamp / period
+  let mut d = 0UL
+  while d <= window {
+    if step >= d {
+      let earlier = (step - d) * period
+      if totp_string(secret, earlier, digits~, period~) == code {
+        return true
+      }
+    }
+    let later = (step + d) * period
+    if totp_string(secret, later, digits~, period~) == code {
+      return true
+    }
+    if d == window {
+      break
+    }
+    d = d + 1UL
+  }
+  false
+}

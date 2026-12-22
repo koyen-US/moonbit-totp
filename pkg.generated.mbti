@@ -19,6 +19,10 @@ pub fn totp(BytesView, UInt64, digits? : Int32, period? : UInt64) -> Int32
 
 pub fn totp_string(BytesView, UInt64, digits? : Int32, period? : UInt64) -> String
 
+pub fn verify_hotp(BytesView, String, UInt64, digits? : Int32, window? : UInt64) -> Bool
+
+pub fn verify_totp(BytesView, String, UInt64, digits? : Int32, period? : UInt64, window? : UInt64) -> Bool
+
 // Errors
 pub suberror OtpAuthError {
   InvalidScheme(StringView)

@@ -47,3 +47,35 @@ pub fn hotp_string(
   }
   s
 }
+
+///|
+/// Verify an HOTP code against `counter`, with a resync tolerance window.
+///
+/// `code` must be the zero-padded `digits`-character code. A code with the
+/// wrong length is rejected immediately. Accepted counters are
+/// `[counter - window, counter + window]`; counters below 0 clamp to 0.
+/// `window` defaults to 0 (exact counter match).
+pub fn verify_hotp(
+  secret : BytesView,
+  code : String,
+  counter : UInt64,
+  digits~ : Int32 = 6,
+  window~ : UInt64 = 0,
+) -> Bool {
+  if code.code_units().length() != digits {
+    return false
+  }
+  let lo = if counter < window { 0UL } else { counter - window }
+  let hi = counter + window
+  let mut c = lo
+  while c <= hi {
+    if hotp_string(secret, c, digits~) == code {
+      return true
+    }
+    if c == hi {
+      break
+    }
+    c = c + 1UL
+  }
+  false
+}

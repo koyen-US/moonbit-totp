@@ -1,3 +1,4 @@
+008bfa8 feat(verify): add HOTP/TOTP code verification with step/counter tolerance window and boundary tests
 86ea4c4 docs(audit): align repository-status description with hosted squash-commit reality, recheck checklist
 444f17b fix(tests): suppress test_unqualified_package warning per core convention, remove unused hex test import
 8a8cbce docs: add acceptance self-audit checklist
