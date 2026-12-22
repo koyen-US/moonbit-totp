@@ -1,3 +1,4 @@
+444f17b fix(tests): suppress test_unqualified_package warning per core convention, remove unused hex test import
 8a8cbce docs: add acceptance self-audit checklist
 7d4e298 feat(cmd): runnable CLI generating HOTP/TOTP code from otpauth URI and optional timestamp
 e54e667 chore: align LICENSE file with MIT license declared in moon.mod

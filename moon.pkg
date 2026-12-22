@@ -9,6 +9,9 @@ import {
 }
 
 import {
-  "moonbitlang/core/encoding/hex",
   "moonbitlang/core/test",
 } for "test"
+
+// Same-package calls in blackbox tests trigger test_unqualified_package; this
+// matches the standard-library convention (e.g. moonbitlang/core/builtin).
+warnings = "-test_unqualified_package"
