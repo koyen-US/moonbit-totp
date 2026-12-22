@@ -23,3 +23,12 @@ pub fn decode_base32_secret(text : StringView) -> Bytes raise @base32.Malformed 
   }
   @base32.decode(buf.to_string(), ignore_whitespace=true)
 }
+
+///|
+/// Encode raw key bytes into a padded RFC 4648 Base32 secret string.
+///
+/// Output uses the standard uppercase alphabet with `=` padding, matching
+/// the format accepted by `decode_base32_secret`.
+pub fn encode_base32_secret(bytes : BytesView) -> String {
+  @base32.encode(bytes, padding=true)
+}

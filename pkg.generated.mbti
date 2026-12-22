@@ -9,6 +9,8 @@ import {
 // Values
 pub fn decode_base32_secret(StringView) -> Bytes raise @base32.Malformed
 
+pub fn encode_base32_secret(BytesView) -> String
+
 pub fn hotp(BytesView, UInt64, digits? : Int32) -> Int32
 
 pub fn hotp_string(BytesView, UInt64, digits? : Int32) -> String
