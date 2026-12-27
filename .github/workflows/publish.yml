@@ -1,0 +1,24 @@
+name: Publish to mooncakes.io
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Configure credentials
+        env:
+          MOONCAKES_TOKEN: ${{ secrets.MOONCAKES_TOKEN }}
+        run: |
+          mkdir -p ~/.moon
+          printf '{"token": "%s"}' "$MOONCAKES_TOKEN" > ~/.moon/credentials.json
+      - name: Publish
+        run: |
+          moon update
+          moon publish
