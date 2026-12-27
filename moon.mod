@@ -19,8 +19,8 @@ repository = "https://github.com/koyen-US/moonbit-totp"
 
 license = "MIT"
 
-keywords = [ ]
+keywords = [ "totp", "hotp", "otp", "rfc4226", "rfc6238", "base32", "otpauth" ]
 
 preferred_target = "wasm"
 
-description = ""
+description = "TOTP/HOTP one-time password library: RFC 4226 HOTP, RFC 6238 TOTP, RFC 4648 Base32 codec, code verification and otpauth:// URI support."
